@@ -17,8 +17,13 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            api(libs.androidx.paging.common)
             implementation(libs.ktor.client.core)
             implementation(libs.kotlinx.serialization.json)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.kotlinx.coroutines.test)
         }
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)

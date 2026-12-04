@@ -7,9 +7,8 @@ import com.example.searchrepo.data.api.GithubAPI
 import com.example.searchrepo.data.model.RepoOriginModel
 import com.example.searchrepo.data.paging.GithubPagingSource
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
-class GithubRepositoryImpl @Inject constructor(
+class GithubRepositoryImpl(
     private val githubAPI: GithubAPI
 ) : GithubRepository {
 

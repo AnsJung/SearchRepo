@@ -27,7 +27,7 @@ jobs:
           cache: gradle
 
       - name: 검색·Paging 포함 단위 테스트 실행
-        run: ./gradlew --console=plain :app:testDevDebugUnitTest --rerun
+        run: ./gradlew --console=plain :app:testDevDebugUnitTest --rerun :shared:testDebugUnitTest
 
       - name: 검색·Paging 테스트 결과 확인
         run: |
