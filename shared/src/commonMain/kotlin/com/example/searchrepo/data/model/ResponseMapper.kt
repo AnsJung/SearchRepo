@@ -1,8 +1,6 @@
-package com.example.searchrepo.ui.model
+package com.example.searchrepo.data.model
 
-import com.example.searchrepo.data.model.Repo
-
-fun Repo.toUiModel(): RepoOriginModel {
+fun Repo.toOriginModel(): RepoOriginModel {
     return RepoOriginModel(
         id = this.id,
         projectName = this.name,

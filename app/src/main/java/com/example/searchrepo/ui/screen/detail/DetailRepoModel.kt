@@ -1,6 +1,6 @@
 package com.example.searchrepo.ui.screen.detail
 
-import com.example.searchrepo.ui.model.RepoOriginModel
+import com.example.searchrepo.data.model.RepoOriginModel
 import kotlinx.serialization.Serializable
 
 @Serializable

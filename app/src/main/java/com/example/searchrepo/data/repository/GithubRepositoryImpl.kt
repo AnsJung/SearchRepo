@@ -4,8 +4,8 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import com.example.searchrepo.data.api.GithubAPI
+import com.example.searchrepo.data.model.RepoOriginModel
 import com.example.searchrepo.data.paging.GithubPagingSource
-import com.example.searchrepo.ui.model.RepoOriginModel
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

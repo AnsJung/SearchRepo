@@ -23,5 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "SearchRepo"
-include(":app")
+include(":app", ":shared")
  
