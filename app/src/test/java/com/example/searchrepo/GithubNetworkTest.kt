@@ -80,7 +80,7 @@ class GithubNetworkTest {
         val result = source.load(PagingSource.LoadParams.Refresh(null, 20, false))
 
         assertTrue(result is PagingSource.LoadResult.Error)
-        assertTrue((result as PagingSource.LoadResult.Error).throwable.message.orEmpty().contains("403"))
+        assertEquals("HTTP 403 Test response", (result as PagingSource.LoadResult.Error).throwable.message)
     }
 
     private fun client(interceptor: Interceptor): OkHttpClient {
