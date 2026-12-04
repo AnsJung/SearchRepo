@@ -3,8 +3,8 @@ package com.example.searchrepo.data.paging
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.example.searchrepo.data.api.GithubAPI
-import com.example.searchrepo.ui.model.RepoOriginModel
-import com.example.searchrepo.ui.model.toUiModel
+import com.example.searchrepo.data.model.RepoOriginModel
+import com.example.searchrepo.data.model.toOriginModel
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val PAGE_SIZE = 20
@@ -23,7 +23,7 @@ class GithubPagingSource(
         return try {
             // 서버에 몇번째 페이지를 몇 개 가져올지 전달
             val response = githubApi.searchRepos(query, page, PAGE_SIZE)
-            val items = response.items.map { it.toUiModel() }
+            val items = response.items.map { it.toOriginModel() }
             val loadedCount = page * PAGE_SIZE
             val reachedApiLimit = loadedCount >= GITHUB_SEARCH_MAX_RESULTS
             val reachedTotalCount = loadedCount >= response.totalCount

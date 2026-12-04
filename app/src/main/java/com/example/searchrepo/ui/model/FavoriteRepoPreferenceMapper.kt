@@ -1,6 +1,7 @@
 package com.example.searchrepo.ui.model
 
 import com.example.searchrepo.data.local.FavoriteRepoPreference
+import com.example.searchrepo.data.model.RepoOriginModel
 import com.example.searchrepo.ui.screen.detail.DetailRepoModel
 
 fun RepoOriginModel.toFavoritePreference(): FavoriteRepoPreference {

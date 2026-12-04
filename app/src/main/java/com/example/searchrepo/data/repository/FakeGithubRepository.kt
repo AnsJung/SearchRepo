@@ -1,7 +1,7 @@
 package com.example.searchrepo.data.repository
 
 import androidx.paging.PagingData
-import com.example.searchrepo.ui.model.RepoOriginModel
+import com.example.searchrepo.data.model.RepoOriginModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 

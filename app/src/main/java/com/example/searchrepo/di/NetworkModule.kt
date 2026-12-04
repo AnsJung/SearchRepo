@@ -2,14 +2,13 @@ package com.example.searchrepo.di
 
 import com.example.searchrepo.BuildConfig
 import com.example.searchrepo.data.api.GithubAPI
+import com.example.searchrepo.data.api.createGithubApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
 
 @Module
@@ -32,17 +31,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl(BuildConfig.BASE_URL)
-            .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-    }
-
-    @Provides
-    @Singleton
-    fun provideGithubService(retrofit: Retrofit): GithubAPI {
-        return retrofit.create(GithubAPI::class.java)
+    fun provideGithubService(okHttpClient: OkHttpClient): GithubAPI {
+        return createGithubApi(BuildConfig.BASE_URL, okHttpClient)
     }
 }

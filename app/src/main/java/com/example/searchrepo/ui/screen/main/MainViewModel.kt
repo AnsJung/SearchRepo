@@ -6,8 +6,8 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.map
 import com.example.searchrepo.data.local.PreferenceRepository
+import com.example.searchrepo.data.model.RepoOriginModel
 import com.example.searchrepo.data.repository.GithubRepository
-import com.example.searchrepo.ui.model.RepoOriginModel
 import com.example.searchrepo.ui.model.RepoUiModel
 import com.example.searchrepo.ui.model.toDetailModel
 import com.example.searchrepo.ui.model.toMainModel
