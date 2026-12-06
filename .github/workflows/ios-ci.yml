@@ -1,0 +1,37 @@
+name: SearchRepo iOS PR 검사
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ios-build:
+    name: iOS 시뮬레이터 앱 빌드
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+
+    steps:
+      - name: 저장소 코드 가져오기
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: JDK 21 및 Gradle 캐시 설정
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: 공유 프레임워크와 iOS 앱 빌드
+        run: |
+          xcodebuild -project iosApp/SearchRepo.xcodeproj \
+            -scheme SearchRepo -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/SearchRepoBuild" \
+            ARCHS=arm64 build
+          test -x "$RUNNER_TEMP/SearchRepoBuild/Build/Products/Debug-iphonesimulator/SearchRepo.app/SearchRepo"
