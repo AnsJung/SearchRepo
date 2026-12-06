@@ -13,7 +13,10 @@ import com.example.searchrepo.ui.screen.main.RepositorySearch
 import com.example.searchrepo.ui.screen.main.SearchScreen
 import platform.UIKit.UIViewController
 
-fun searchController(): UIViewController = ComposeUIViewController {
+@OptIn(ExperimentalComposeApi::class)
+fun searchController(): UIViewController = ComposeUIViewController(configure = {
+    accessibilitySyncOptions = androidx.compose.ui.platform.AccessibilitySyncOptions.Always(null)
+}) {
     val scope = rememberCoroutineScope()
     val search = remember { RepositorySearch(GithubRepositoryImpl(createGithubApi("https://api.github.com")), scope) }
     val state by search.uiState.collectAsState()

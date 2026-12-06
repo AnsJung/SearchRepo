@@ -59,7 +59,7 @@ fun RepositoryCard(
         }
         Text(
             text = item.projectName,
-            modifier = Modifier.testTag("repository-${item.id}"),
+            modifier = Modifier.testTag("repository-item-${item.id}"),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary
         )
