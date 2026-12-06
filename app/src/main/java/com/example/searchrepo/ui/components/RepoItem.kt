@@ -2,18 +2,14 @@ package com.example.searchrepo.ui.components
 
 import android.util.Log
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Icon
@@ -46,64 +42,22 @@ fun RepoItem(
     modifier: Modifier = Modifier,
     trailingContent: (@Composable (() -> Unit))? = null
 ) {
-    Column(
-        modifier
-            .padding(vertical = 5.dp, horizontal = 15.dp)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.background)
-            .border(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-                shape = RoundedCornerShape(10.dp)
-            )
-            .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(item.avatarUrl)
-                    .build(),
-                error = painterResource(R.drawable.ic_launcher_foreground),
-                contentDescription = stringResource(R.string.cd_user_avatar),
-                modifier = Modifier
-                    .size(24.dp)
-                    .clip(CircleShape),
-                contentScale = ContentScale.Crop,
-                onError = { error ->
-                    Log.e("JH", error.result.throwable.toString())
-                }
-            )
-            Text(
-                text = item.userName,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            trailingContent?.let {
-                Spacer(Modifier.weight(1f))
-                it.invoke()
+    RepositoryCard(item, modifier, trailingContent = trailingContent, avatar = {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(item.avatarUrl)
+                .build(),
+            error = painterResource(R.drawable.ic_launcher_foreground),
+            contentDescription = stringResource(R.string.cd_user_avatar),
+            modifier = Modifier
+                .size(24.dp)
+                .clip(CircleShape),
+            contentScale = ContentScale.Crop,
+            onError = { error ->
+                Log.e("JH", error.result.throwable.toString())
             }
-        }
-        Text(
-            text = item.projectName,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary
         )
-
-        item.description?.takeIf { it.isNotEmpty() }
-            ?.let { desc ->
-                Text(
-                    text = desc,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 2
-                )
-            }
+    }) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)

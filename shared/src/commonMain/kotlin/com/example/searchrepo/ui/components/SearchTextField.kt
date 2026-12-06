@@ -1,6 +1,5 @@
 package com.example.searchrepo.ui.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
@@ -20,13 +19,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.searchrepo.R
 
 @Composable
 fun SearchTextField(
@@ -52,14 +50,14 @@ fun SearchTextField(
     ) {
         Icon(
             imageVector = Icons.Default.Search,
-            contentDescription = stringResource(R.string.cd_search),
+            contentDescription = "검색",
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
         TextField(
             value = value,
             placeholder = {
                 Text(
-                    text = stringResource(R.string.search_repo_hint),
+                    text = "레포지토리 검색...",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                 )
@@ -70,13 +68,12 @@ fun SearchTextField(
                 fontSize = 15.sp
             ),
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().testTag("repository-search"),
             keyboardOptions = KeyboardOptions(
                 imeAction = ImeAction.Search,
             ),
             keyboardActions = KeyboardActions(
                 onSearch = {
-                    Log.e("JH", "검색 버튼 클릭")
                     focusManager.clearFocus()
                 }
             ),
